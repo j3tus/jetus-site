@@ -103,6 +103,7 @@ document.addEventListener('click', function (e) {
       widget = window.turnstile.render('#cf-ts', {
         sitekey: f.getAttribute('data-sitekey'),
         size: 'flexible',
+        action: 'contact',
         callback: function (t) { token = t; },
         'expired-callback': function () { token = ''; }
       });
