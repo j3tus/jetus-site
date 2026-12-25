@@ -90,3 +90,49 @@ document.addEventListener('click', function (e) {
   // Log the press: the number only. A failure never stops the email opening.
   try { navigator.sendBeacon('https://enquiry-alert.vercel.app/api/press', String(n)); } catch (x) {}
 });
+
+// Contact form: Turnstile is only loaded when the form is nearly on screen.
+(function () {
+  var f = document.getElementById('cf');
+  if (!f) return;
+  var out = document.getElementById('cf-msg'), btn = f.querySelector('button'), token = '', widget, loading = false;
+  function load() {
+    if (loading) return;
+    loading = true;
+    window.cfReady = function () {
+      widget = window.turnstile.render('#cf-ts', {
+        sitekey: f.getAttribute('data-sitekey'),
+        callback: function (t) { token = t; },
+        'expired-callback': function () { token = ''; }
+      });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cfReady';
+    s.async = true;
+    s.onerror = function () { out.textContent = 'The human check did not load. Please email me instead.'; };
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en, io) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' }).observe(f);
+  } else load();
+  f.addEventListener('focusin', load);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.checkValidity()) { out.textContent = 'Please add your name, a valid email and a message of at least 10 characters.'; return; }
+    if (!token) { out.textContent = 'Please wait for the human check to finish.'; load(); return; }
+    btn.disabled = true;
+    out.textContent = 'Sending…';
+    var d = { name: f.elements.name.value, email: f.elements.email.value, message: f.elements.message.value, website: f.elements.website.value, token: token };
+    fetch('https://enquiry-alert.vercel.app/api/contact', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      })
+      .then(function (n) {
+        f.reset();
+        out.textContent = /^\d{6}$/.test(n) ? 'Thanks, your message is sent. Your enquiry number is #' + n + '.' : 'Thanks, your message is sent.';
+      })
+      .catch(function () { out.textContent = 'That did not send. Please try again, or email me instead.'; })
+      .then(function () { btn.disabled = false; token = ''; if (widget !== undefined) window.turnstile.reset(widget); });
+  });
+})();
