@@ -61,3 +61,22 @@
     sync();
   }
 })();
+
+// gentle reveal as you scroll: only for things still below the screen, so nothing already visible blinks
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = [].filter.call(document.querySelectorAll('#work .sh, #work .proj, #repos .sh, #repos .idx-sub, #repos .idx li, #repos .idx-all, #stack .sh, #stackg > *, #contact .cta'),
+    function (el) { return el.getBoundingClientRect().top > innerHeight; });
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, wait = Math.min(n++ * 70, 350);
+      io.unobserve(el);
+      el.style.transitionDelay = wait + 'ms';
+      el.classList.add('sr-in');
+      setTimeout(function () { el.classList.remove('sr', 'sr-in'); el.style.transitionDelay = ''; }, wait + 700);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  items.forEach(function (el) { el.classList.add('sr'); io.observe(el); });
+})();

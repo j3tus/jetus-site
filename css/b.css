@@ -171,3 +171,7 @@
 @media(max-width:360px){.hero .lab{font-size:.66rem;letter-spacing:.04em}}
 /* theme icon: drawn, so phones cannot turn it into an emoji */
 .tog{display:inline-grid;place-items:center;padding:0}.tog .i-moon,[data-theme=night] .tog .i-sun{display:none}[data-theme=night] .tog .i-moon{display:block}
+/* reveal on scroll (js/b.js) */
+html .sr{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+html .sr.sr-in{opacity:1;translate:0 0}
+@media print{html .sr{opacity:1;translate:none}}
