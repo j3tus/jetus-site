@@ -80,3 +80,11 @@
   }, { rootMargin: '0px 0px -6% 0px' });
   items.forEach(function (el) { el.classList.add('sr'); io.observe(el); });
 })();
+
+// Give each enquiry its own number in the subject, so it can be tracked.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="mailto:enquiry@jetus.org"]');
+  if (!a) return;
+  var n = 100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+  a.href = 'mailto:enquiry@jetus.org?subject=' + encodeURIComponent('Enquiry #' + n);
+});
