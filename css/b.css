@@ -200,3 +200,4 @@ html .sr.sr-in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){#cf{animation:none}}
 /* wide screens: centre the contact card so it does not sit to one side */
 @media (min-width:621px){.cta{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.cta h2,.cta p{margin-left:auto;margin-right:auto}.cta p.ways{justify-content:center}#cf{width:100%;max-width:44rem;text-align:left}#cf .btn{justify-self:center}.cta #cf-msg{text-align:center}}
+.cta p.ways-gh{grid-column:1;margin-top:.9rem}
