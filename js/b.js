@@ -81,20 +81,11 @@
   items.forEach(function (el) { el.classList.add('sr'); io.observe(el); });
 })();
 
-// Give each enquiry its own number in the subject, so it can be tracked.
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href^="mailto:enquiry@jetus.org"]');
-  if (!a) return;
-  var n = 100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
-  a.href = 'mailto:enquiry@jetus.org?subject=' + encodeURIComponent('Enquiry #' + n);
-  // Log the press: the number only. A failure never stops the email opening.
-  try { navigator.sendBeacon('https://enquiry-alert.vercel.app/api/press', String(n)); } catch (x) {}
-});
-
 // Contact form: Turnstile is only loaded when the form is nearly on screen.
 (function () {
   var f = document.getElementById('cf');
-  if (!f) return;
+  var opener = document.getElementById('cf-open'), number = '';
+  if (!f || !opener) return;
   var out = document.getElementById('cf-msg'), btn = f.querySelector('button'), token = '', widget, loading = false;
   function load() {
     if (loading) return;
@@ -111,20 +102,31 @@ document.addEventListener('click', function (e) {
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cfReady';
     s.async = true;
-    s.onerror = function () { out.textContent = 'The human check did not load. Please email me instead.'; };
+    s.onerror = function () { out.textContent = 'The human check did not load. Please refresh the page and try again.'; };
     document.head.appendChild(s);
   }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en, io) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' }).observe(f);
-  } else load();
-  f.addEventListener('focusin', load);
+  // The form stays closed, and Turnstile unloaded, until the button is pressed.
+  opener.addEventListener('click', function () {
+    var open = f.hidden;
+    f.hidden = !open;
+    opener.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    load();
+    if (!number) {
+      number = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+      // Log the press: the number only. A failure never stops the form.
+      try { navigator.sendBeacon('https://enquiry-alert.vercel.app/api/press', number); } catch (x) {}
+    }
+    f.elements.name.focus({ preventScroll: true });
+    f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!f.checkValidity()) { out.textContent = 'Please add your name, a valid email and a message of at least 10 characters.'; return; }
     if (!token) { out.textContent = 'Please wait for the human check to finish.'; load(); return; }
     btn.disabled = true;
     out.textContent = 'Sending…';
-    var d = { name: f.elements.name.value, email: f.elements.email.value, message: f.elements.message.value, website: f.elements.website.value, token: token };
+    var d = { name: f.elements.name.value, email: f.elements.email.value, message: f.elements.message.value, website: f.elements.website.value, token: token, number: number };
     fetch('https://enquiry-alert.vercel.app/api/contact', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
@@ -132,9 +134,10 @@ document.addEventListener('click', function (e) {
       })
       .then(function (n) {
         f.reset();
+        number = '';
         out.textContent = /^\d{6}$/.test(n) ? 'Thanks, your message is sent. Your enquiry number is #' + n + '.' : 'Thanks, your message is sent.';
       })
-      .catch(function () { out.textContent = 'That did not send. Please try again, or email me instead.'; })
+      .catch(function () { out.textContent = 'That did not send. Please try again.'; })
       .then(function () { btn.disabled = false; token = ''; if (widget !== undefined) window.turnstile.reset(widget); });
   });
 })();

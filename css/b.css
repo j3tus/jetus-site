@@ -193,3 +193,8 @@ html .sr.sr-in{opacity:1;translate:0 0}
 #cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cta p.ways .alt{opacity:1}
 @media (max-width:620px){#cf{grid-template-columns:1fr}#cf .btn{justify-self:stretch;display:flex;justify-content:center;align-items:center;min-height:3.5rem}}
+#cf[hidden]{display:none}
+#cf{animation:cf-in .25s ease}
+@keyframes cf-in{from{opacity:0;translate:0 -8px}}
+.cta p.ways .btn{cursor:pointer;font:inherit}
+@media (prefers-reduced-motion:reduce){#cf{animation:none}}
