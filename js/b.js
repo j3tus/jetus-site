@@ -32,7 +32,8 @@
     e.preventDefault();
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
-    target.scrollIntoView();
+    if (a.getAttribute('href') === '#top') window.scrollTo({ top: 0 });
+    else target.scrollIntoView();
     var match = links.filter(function (l) { return l.getAttribute('href') === a.getAttribute('href'); })[0];
     held = !!match;
     if (match) mark(match);
@@ -46,4 +47,17 @@
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
   spy();
+
+  /* a closed details panel must not be reachable by keyboard or screen reader */
+  var drawer = document.getElementById('drawer');
+  if (drawer) {
+    var sync = function () {
+      var open = drawer.classList.contains('on');
+      drawer.inert = !open;
+      var close = drawer.querySelector('.x');
+      if (open && close && !drawer.contains(document.activeElement)) close.focus();
+    };
+    new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
 })();

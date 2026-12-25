@@ -140,3 +140,26 @@
 .idx-all{margin:1.3rem 0 .8rem}
 .idx-all a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px;font-weight:500}
 @media(max-width:760px){.idx{columns:1}}
+/* phones: picture on top, text full width */
+@media(max-width:560px){
+ .proj,.proj:nth-child(2n){grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1.6rem 0}
+ .hero .lab{letter-spacing:.12em;font-size:.68rem}
+ .proj p{font-size:.95rem}
+}
+/* very narrow (folded phones): top bar wraps instead of running off screen */
+@media(max-width:319px){.nav-in{flex-wrap:wrap;justify-content:center;row-gap:.3rem;padding:.4rem 0}.nav nav{margin:0;flex-wrap:wrap;justify-content:center}.nav{position:static}}
+/* project details: full-height sheet up to tablet width, never wider than the screen */
+@media(max-width:960px){.drawer{width:100vw;height:92vh;max-height:92vh;top:auto;bottom:0;left:0;transform:translateY(40px);border-radius:24px 24px 0 0}.drawer.on{transform:none}}
+.drawer{overflow-x:hidden}.drawer *{min-width:0;overflow-wrap:anywhere}.drawer .btn{max-width:100%;white-space:normal}
+/* launch video always fits, also on a phone held sideways */
+.modal-in{max-width:min(94vw,calc(80vh * 16 / 9))}
+.modal-in video{max-width:100%;max-height:80vh}
+/* easier to tap */
+.ft .legald summary,.ft .ft-b .top{display:inline-flex;align-items:center;min-height:32px}
+/* large screens grow instead of looking small */
+.wrap,.ft{width:min(67.5rem,100% - 3rem)}
+.wrap.nav-in{width:min(67.5rem,100% - 3rem)}
+@media(max-width:760px){.wrap.nav-in{width:calc(100% - 1.4rem)}}
+@media(min-width:1600px){html{font-size:17.5px}}
+@media(min-width:2200px){html{font-size:20px}}
+@media(min-width:3000px){html{font-size:24px}}
