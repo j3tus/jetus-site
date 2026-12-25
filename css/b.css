@@ -169,3 +169,5 @@
 .proj .pimg img{transform:none}
 @media(max-width:420px){.hero .lab{letter-spacing:.08em;line-height:1.7;text-wrap:balance}}
 @media(max-width:360px){.hero .lab{font-size:.66rem;letter-spacing:.04em}}
+/* theme icon: drawn, so phones cannot turn it into an emoji */
+.tog{display:inline-grid;place-items:center;padding:0}.tog .i-moon,[data-theme=night] .tog .i-sun{display:none}[data-theme=night] .tog .i-moon{display:block}
