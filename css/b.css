@@ -128,3 +128,15 @@
  .ft-b>span{order:5;flex-basis:100%}.legald{order:1}.ft .ft-b .top{order:2}.legald[open]{order:3}
 }
 .ft .legald,.ft .legald summary{border-top:0;border-bottom:0;margin:0;padding:0;font-weight:500;font-size:.85rem;color:var(--mute)}.ft .legald summary{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.ft .legald{width:auto;flex:1}.ft .legald[open]{flex-basis:100%}}
+/* smaller things: plain index */
+#repos [hidden]{display:none!important}
+.idx-sub{color:var(--mute);margin:-.5rem 0 .6rem}
+.idx{list-style:none;margin:0;padding:0;columns:2;column-gap:3rem}
+.idx li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.idx a{display:block;padding:.85rem 0;text-decoration:none;color:var(--ink)}
+.idx b{display:block;font:400 1.15rem var(--serif)}
+.idx span{font-size:.9rem;color:var(--mute)}
+.idx a:hover b{color:var(--acc)}
+.idx-all{margin:1.3rem 0 .8rem}
+.idx-all a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px;font-weight:500}
+@media(max-width:760px){.idx{columns:1}}
