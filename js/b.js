@@ -102,6 +102,7 @@ document.addEventListener('click', function (e) {
     window.cfReady = function () {
       widget = window.turnstile.render('#cf-ts', {
         sitekey: f.getAttribute('data-sitekey'),
+        size: 'flexible',
         callback: function (t) { token = t; },
         'expired-callback': function () { token = ''; }
       });
