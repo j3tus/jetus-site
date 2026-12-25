@@ -111,3 +111,19 @@
 #work,#repos,#stack,#contact,.cta{content-visibility:visible!important}
 .nav a.lk.opt{display:inline!important}
 #top:focus,#work:focus,#repos:focus,#stack:focus,#contact:focus{outline:none}
+/* page end: one contact card, one footer line */
+.cta{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(1.4rem,4vw,2.4rem);margin:2rem 0 0;display:grid;grid-template-columns:1fr auto;column-gap:2rem;align-items:center}
+.cta h2,.cta p{grid-column:1}.cta p{margin:0}
+.cta .btn{grid-column:2;grid-row:1/span 3;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:99px;padding:.7rem 1.3rem;white-space:nowrap}
+.ft{border-top:0;margin-top:0;padding:0}
+.ft .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;padding:1.4rem 0 2rem;font-size:.85rem;color:var(--mute)}
+.ft-b{display:contents}
+.ft-b>span{order:1}
+.legald{order:2}.legald summary{margin:0}.legald summary:after{content:none!important}
+.legald[open]{order:4;flex-basis:100%}
+.ft .ft-b .top{order:3;margin-left:auto;border:0;background:none;padding:0;font-weight:500;color:var(--mute);box-shadow:none;border-radius:0}
+.ft .ft-b .top:hover{color:var(--ink)}
+@media(max-width:760px){
+ .cta{grid-template-columns:1fr}.cta .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:1.2rem}
+ .ft-b>span{order:5;flex-basis:100%}.legald{order:1}.ft .ft-b .top{order:2}.legald[open]{order:3}
+}
