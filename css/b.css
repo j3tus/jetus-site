@@ -65,3 +65,5 @@
  .proj,.proj:nth-child(2n){grid-template-columns:104px 1fr;gap:.9rem}
  .repo{grid-template-columns:1fr}.repo-f{grid-column:1;grid-row:3;font-size:.75rem}
 }
+/* phones: bottom sheet for project details (site.css declares this before the base rule, so it never applied) */
+@media(max-width:760px){.drawer{width:100vw;max-height:92vh;top:auto;bottom:0;left:0;height:92vh;transform:translateY(40px);border-radius:24px 24px 0 0}.drawer.on{transform:none}}
