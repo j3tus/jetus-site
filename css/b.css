@@ -165,3 +165,6 @@
 @media(min-width:1600px){html{font-size:17.5px}}
 @media(min-width:2200px){html{font-size:20px}}
 @media(min-width:3000px){html{font-size:24px}}
+/* no scroll parallax: it exposed a strip of the frame */
+.proj .pimg img{transform:none}
+@media(max-width:420px){.hero .lab{letter-spacing:.08em;line-height:1.7;text-wrap:balance}}
