@@ -81,12 +81,37 @@
   items.forEach(function (el) { el.classList.add('sr'); io.observe(el); });
 })();
 
-// Contact form: Turnstile is only loaded when the form is nearly on screen.
+// Contact form in a pop-up window. Turnstile is only loaded once it is opened.
 (function () {
-  var f = document.getElementById('cf');
-  var opener = document.getElementById('cf-open'), number = '';
-  if (!f || !opener) return;
-  var out = document.getElementById('cf-msg'), btn = f.querySelector('button'), token = '', widget, loading = false;
+  var f = document.getElementById('cf'), dlg = document.getElementById('cf-dlg'), opener = document.getElementById('cf-open');
+  if (!f || !dlg || !opener) return;
+  if (!dlg.showModal) { opener.hidden = true; return; }
+  var out = document.getElementById('cf-msg'), btn = f.querySelector('[type=submit]'), done = document.getElementById('cf-done');
+  var fields = [f.elements.name, f.elements.email, f.elements.message];
+  var token = '', widget, loading = false, number = '';
+
+  // What is wrong with one field, in words, or '' when it is fine.
+  function problem(el) {
+    var v = el.value.trim();
+    if (el.name === 'name') return v ? '' : 'Please add your name.';
+    if (el.name === 'email') {
+      if (!v) return 'Please add your email, so I can reply.';
+      return /^[^@\s,;<>"]+@[^@\s,;<>"]+\.[a-z]{2,}$/i.test(v) ? '' : 'That email address does not look complete.';
+    }
+    if (!v) return 'Please write a message.';
+    var left = 10 - v.length;
+    return left > 0 ? 'A little more please: ' + left + ' more character' + (left > 1 ? 's' : '') + '.' : '';
+  }
+  function show(el, msg) {
+    document.getElementById('cf-' + el.name + '-e').textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  fields.forEach(function (el) {
+    // Complain only after they leave a field they typed in; clear it as soon as it is fixed.
+    el.addEventListener('blur', function () { if (el.value) show(el, problem(el)); });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) show(el, problem(el)); out.textContent = ''; });
+  });
+
   function load() {
     if (loading) return;
     loading = true;
@@ -95,49 +120,66 @@
         sitekey: f.getAttribute('data-sitekey'),
         size: 'flexible',
         action: 'contact',
-        callback: function (t) { token = t; },
+        theme: document.documentElement.dataset.theme === 'night' ? 'dark' : 'light',
+        callback: function (t) { token = t; out.textContent = ''; },
         'expired-callback': function () { token = ''; }
       });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cfReady';
     s.async = true;
-    s.onerror = function () { out.textContent = 'The human check did not load. Please refresh the page and try again.'; };
+    s.onerror = function () { loading = false; out.textContent = 'The human check did not load. Please close this and try again.'; };
     document.head.appendChild(s);
   }
-  // The form stays closed, and Turnstile unloaded, until the button is pressed.
+
   opener.addEventListener('click', function () {
-    var open = f.hidden;
-    f.hidden = !open;
-    opener.setAttribute('aria-expanded', String(open));
-    if (!open) return;
+    f.hidden = false;
+    done.hidden = true;
+    dlg.showModal();
     load();
     if (!number) {
       number = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
       // Log the press: the number only. A failure never stops the form.
       try { navigator.sendBeacon('https://enquiry-alert.vercel.app/api/press', number); } catch (x) {}
     }
-    f.elements.name.focus({ preventScroll: true });
-    f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  dlg.addEventListener('click', function (e) {
+    // The close buttons, or a tap on the dimmed page outside the window.
+    if (e.target.closest('[data-close]')) return dlg.close();
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!f.checkValidity()) { out.textContent = 'Please add your name, a valid email and a message of at least 10 characters.'; return; }
-    if (!token) { out.textContent = 'Please wait for the human check to finish.'; load(); return; }
+    var first = null;
+    fields.forEach(function (el) { var m = problem(el); show(el, m); if (m && !first) first = el; });
+    if (first) { out.textContent = ''; first.focus(); return; }
+    if (!token) { out.textContent = 'Just checking you are human. Tick the box above if you see one.'; load(); return; }
     btn.disabled = true;
-    out.textContent = 'Sending…';
-    var d = { name: f.elements.name.value, email: f.elements.email.value, message: f.elements.message.value, website: f.elements.website.value, token: token, number: number };
+    btn.textContent = 'Sending…';
+    out.textContent = '';
+    var d = { name: f.elements.name.value, email: f.elements.email.value.trim(), message: f.elements.message.value.trim(), website: f.elements.website.value, token: token, number: number };
     fetch('https://enquiry-alert.vercel.app/api/contact', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.text();
       })
       .then(function (n) {
+        document.getElementById('cf-done-text').textContent = 'Thanks, I will be in touch.' + (/^\d{6}$/.test(n) ? ' Your enquiry number is #' + n + '.' : '');
         f.reset();
         number = '';
-        out.textContent = /^\d{6}$/.test(n) ? 'Thanks, your message is sent. Your enquiry number is #' + n + '.' : 'Thanks, your message is sent.';
+        f.hidden = true;
+        done.hidden = false;
+        done.querySelector('h3').focus();
       })
-      .catch(function () { out.textContent = 'That did not send. Please try again.'; })
-      .then(function () { btn.disabled = false; token = ''; if (widget !== undefined) window.turnstile.reset(widget); });
+      .catch(function () { out.textContent = 'That did not send. Your message is still here, so please try again.'; })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+        token = '';
+        if (widget !== undefined) window.turnstile.reset(widget);
+      });
   });
 })();

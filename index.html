@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Software engineer who also does DevOps. Things I’ve built, some live and some personal, with details and screenshots.">
 <link rel="stylesheet" href="/css/site.css?v=1795944854">
-<link rel="stylesheet" href="/css/b.css?v=26">
+<link rel="stylesheet" href="/css/b.css?v=27">
 <script src="/js/boot.js?v=1798198700"></script>
 </head>
 <body>
@@ -81,20 +81,24 @@
   <span class="lab">Let's talk</span>
   <h2>Want to see something <em>in action?</em></h2>
   <p>Most of my projects run day to day on a Raspberry Pi 5, so they are built to stay light on CPU and memory, deployed with dry runs and kept in code.</p>
-  <p class="ways"><button type="button" class="btn btn-a" id="cf-open" aria-expanded="false" aria-controls="cf">Contact via email</button></p>
-  <form id="cf" hidden novalidate data-sitekey="0x4AAAAAAHBKg4jjyGczPWkF">
-    <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-    <label class="wide">Message<textarea name="message" rows="5" minlength="10" maxlength="5000" required></textarea></label>
-    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="wide" id="cf-ts"></div>
-    <button class="btn btn-a wide" type="submit">Send message</button>
-    <p class="wide" id="cf-msg" role="status"></p>
-  </form>
-  <p class="ways ways-gh"><a class="alt" href="https://github.com/j3tus" rel="noopener noreferrer" target="_blank">GitHub ↗︎</a></p>
+  <p class="ways"><button type="button" class="btn btn-a" id="cf-open" aria-haspopup="dialog">Contact via email</button><a class="alt" href="https://github.com/j3tus" rel="noopener noreferrer" target="_blank">GitHub ↗︎</a></p>
   <div class="ring" aria-hidden="true"></div>
 </div></section>
 </main>
+<dialog id="cf-dlg" aria-labelledby="cf-title">
+  <div class="dhead"><h2 id="cf-title">Send me a message</h2><button type="button" class="dx" data-close aria-label="Close">×</button></div>
+  <form id="cf" novalidate data-sitekey="0x4AAAAAAHBKg4jjyGczPWkF">
+      <div class="fld"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="cf-name-e"><p class="err" id="cf-name-e"></p></div>
+      <div class="fld"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="cf-email-e"><p class="err" id="cf-email-e"></p></div>
+      <div class="fld wide"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" minlength="10" maxlength="5000" required aria-describedby="cf-message-e"></textarea><p class="err" id="cf-message-e"></p></div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="wide" id="cf-ts"></div>
+      <button class="send wide" type="submit">Send message</button>
+      <p class="wide" id="cf-msg" role="status"></p>
+      <p class="wide small">I only use your details to reply.</p>
+  </form>
+  <div id="cf-done" hidden><p class="tick" aria-hidden="true">✓</p><h3 tabindex="-1">Message sent</h3><p id="cf-done-text"></p><button type="button" class="send" data-close>Done</button></div>
+</dialog>
 
 <footer class="ft"><div class="wrap">
   <div class="ft-g">
@@ -112,6 +116,6 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Launch video"><div class="modal-in" id="modalin"></div></div>
 
 <script src="/js/app.js?v=1798198300" defer></script>
-<script src="/js/b.js?v=11" defer></script>
+<script src="/js/b.js?v=12" defer></script>
 </body>
 </html>
