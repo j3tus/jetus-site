@@ -175,3 +175,4 @@
 html .sr{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
 html .sr.sr-in{opacity:1;translate:0 0}
 @media print{html .sr{opacity:1;translate:none}}
+.cta p.ways{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin:0}.cta p.ways .alt{color:var(--mute);font-size:.95rem;text-underline-offset:4px;padding:.3rem 0}
