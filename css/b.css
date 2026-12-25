@@ -110,3 +110,4 @@
 #contact{scroll-margin-top:60px}
 #work,#repos,#stack,#contact,.cta{content-visibility:visible!important}
 .nav a.lk.opt{display:inline!important}
+#top:focus,#work:focus,#repos:focus,#stack:focus,#contact:focus{outline:none}

@@ -15,9 +15,24 @@
     if (scrollY > 40 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links[links.length - 1];
     mark(current);
   }
+  /* the top links scroll the page without changing the address, so a reload starts at the top */
+  var sections = ['#top', '#work', '#repos', '#stack', '#contact'];
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (sections.indexOf(location.hash) > -1) {
+    history.replaceState(null, '', location.pathname + location.search);
+    var toTop = function () { window.scrollTo({ top: 0, behavior: 'instant' }); };
+    toTop();
+    addEventListener('load', toTop);
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || sections.indexOf(a.getAttribute('href')) < 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
     var match = links.filter(function (l) { return l.getAttribute('href') === a.getAttribute('href'); })[0];
     held = !!match;
     if (match) mark(match);
