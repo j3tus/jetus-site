@@ -178,3 +178,5 @@ html .sr.sr-in{opacity:1;translate:0 0}
 .cta p.ways{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin:0}.cta p.ways .alt{color:var(--mute);font-size:.95rem;text-underline-offset:4px;padding:.3rem 0}
 .cta p.ways{margin-top:1.4rem}.cta p.ways .btn{margin:0;text-align:center}
 @media (max-width:620px){.cta p.ways{flex-direction:column;align-items:stretch;gap:.7rem}.cta p.ways .btn,.cta p.ways .alt{justify-content:center;text-align:center;border-radius:99px;padding:.85rem 1.2rem;font-size:1rem}.cta p.ways .alt{border:1px solid var(--line);color:var(--ink);text-decoration:none}}
+.cta p.ways{opacity:1}
+@media (max-width:620px){.cta p.ways .btn,.cta p.ways .alt{box-sizing:border-box;min-height:3.25rem;display:flex;align-items:center}}
