@@ -1,0 +1,60 @@
+/* Layout B: one quiet column. Loaded after site.css. */
+.wrap,.ft{width:min(780px,100% - 2.5rem)}
+.grain,#bar,.collage,.logos,.hero .stats,.hero:before,.cta .ring,.sh:after{display:none!important}
+.nav{backdrop-filter:blur(8px)}
+.logo sup,.ft .brand sup{display:none}
+.nav nav{gap:1.2rem}.nav .btn{display:none}
+.hero{grid-template-columns:1fr;padding:clamp(2.5rem,7vw,5rem) 0 3rem}
+.hero .lab:before{display:none}
+.hero h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.14}
+.acts .btn{background:none;border:0;border-bottom:1px solid var(--acc);border-radius:0;padding:0 0 2px;color:var(--ink);font-weight:500}
+.sec{padding:3.2rem 0 1rem;border-top:1px solid var(--line)}
+.sh{margin-bottom:1rem;padding-bottom:0}.sh h2{font-size:1.75rem;letter-spacing:0;margin:0}.sh h2 em{font-style:normal;color:inherit}
+.sh .lab{display:none}.w i{transform:none!important}
+/* projects */
+.proj,.proj:nth-child(2n){display:grid;grid-template-columns:200px 1fr;gap:1.3rem;align-items:start;padding:1.4rem 0;will-change:auto}
+.proj:before,.proj .idx,.proj .tags,.proj .pi,.proj .play{display:none!important}
+.proj .pimg,.proj.in .pimg,.proj:nth-child(2n) .pimg{order:0;clip-path:none;transition:none;padding:0;border-radius:10px;overflow:hidden;box-shadow:none;aspect-ratio:16/10;transform:none}
+.proj .pimg img{border-radius:0;height:100%}.proj .pimg:after{display:none}
+.proj .pbody,.proj:nth-child(2n) .pbody{order:0}
+.proj .pbody>*{opacity:1;transform:none;margin-top:0;margin-bottom:.35rem}
+.proj h3{font-size:1.3rem;margin:0 0 .2rem}.proj p{font-size:.92rem;margin:0 0 .5rem}
+.proj .lab{font-size:.75rem;letter-spacing:.02em;text-transform:none;font-weight:500}
+.proj .more{font-size:.85rem;font-weight:500;border-bottom-width:1px}
+/* code: a plain list */
+.gh-head,.lbar,.llegend,.gh-tools,#repos .gbtn,.repo-t>svg,.repo .pub,.repo .topics,.repo p.none,.repo .det,.repo-f span:not(.up):not(:first-child){display:none!important}
+.repo-f span:first-child:has(svg){display:none}
+.repos{display:block}
+.repo,.repo:hover{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;transform:none;padding:.8rem 0;opacity:1}
+.repo-t a,[data-theme=night] .repo-t a{color:var(--ink);font:400 1.05rem var(--serif)}
+.repo:hover .repo-t a{color:var(--acc)}
+.repo p{grid-column:1;grid-row:2;font-size:.86rem}
+.repo-f{grid-column:2;grid-row:1;flex-wrap:nowrap;font-weight:500;gap:.8rem}
+.repo-f .up{margin:0;flex-basis:auto;order:0}
+.note{font-size:.8rem}
+/* stack */
+.sg2{grid-template-columns:1fr;gap:.6rem;padding:1.1rem 0}
+.sg2 .num,.sg2 p{display:none}.sg2 h3{font-size:1.1rem;margin:0}
+.tiles{display:flex;flex-wrap:wrap;gap:.5rem}
+.tile,.tile:hover{flex-direction:row;gap:.5rem;padding:.4rem .8rem .4rem .6rem;border-radius:9px;transform:none;box-shadow:none;opacity:1!important;scale:1!important;translate:none!important}
+.tile svg,.tile:hover svg{width:18px;height:18px;transform:none}
+.tile .mono{font-size:.95rem;width:auto;height:auto;transform:none!important}
+.tile span{font-weight:500}
+/* contact and footer */
+.cta{background:none;color:var(--ink);border-radius:0;padding:3rem 0 1rem;margin-top:2rem;border-top:1px solid var(--line)}
+.cta .lab{display:none}.cta h2{font-size:1.75rem}.cta h2 em{font-style:normal;color:inherit}
+.cta .btn{background:none;border:0;border-bottom:1px solid var(--acc);border-radius:0;padding:0 0 2px;color:var(--ink);font-weight:500}
+.ft{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.5rem 0 0;margin-top:2rem}
+.ft-g{display:none}
+/* loading: gentle rise */
+.rv{opacity:1;transform:none}
+.loaded .nav-in,.loaded .hero .lab,.loaded .hero h1,.loaded .hero .lead,.loaded .hero .acts,.loaded #work{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.loaded .hero h1 b,.loaded .hero h1 span{animation:none!important;transform:none!important;opacity:1!important;translate:none!important}
+.loaded .hero .lab{animation-delay:.05s}.loaded .hero h1{animation-delay:.1s}.loaded .hero .lead{animation-delay:.16s}.loaded .hero .acts{animation-delay:.22s}.loaded #work{animation-delay:.28s}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){.loaded *{animation:none!important}}
+@media(max-width:760px){
+ .nav a.lk.opt{display:inline}.nav nav{gap:.85rem;font-size:.85rem}.logo{font-size:1.3rem}
+ .proj,.proj:nth-child(2n){grid-template-columns:104px 1fr;gap:.9rem}
+ .repo{grid-template-columns:1fr}.repo-f{grid-column:1;grid-row:3;font-size:.75rem}
+}
