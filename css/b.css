@@ -91,3 +91,21 @@
 .nav .tog{width:30px;height:30px;border:0;background:none;flex:none}
 @media(max-width:760px){.nav nav{gap:0;padding:.2rem}.nav a.lk,.nav a.lk.opt{font-size:.78rem;padding:.28rem .5rem}.nav .tog{width:26px;height:26px}.logo{font-size:1.15rem}.wrap.nav-in{width:calc(100% - 1.4rem)}}
 @media(max-width:360px){.nav a.lk,.nav a.lk.opt{font-size:.72rem;padding:.25rem .34rem}}
+/* wider layout */
+.wrap,.ft{width:min(1080px,100% - 3rem)}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.1;text-wrap:balance}
+.hero h1 span,.hero h1 b{display:inline!important;font-weight:inherit;overflow:visible}
+.hero .lead{max-width:60ch}
+@media(min-width:761px){
+ .proj,.proj:nth-child(2n){grid-template-columns:minmax(220px,340px) 1fr;gap:2.2rem;align-items:center}
+ .proj p{max-width:62ch}
+ .sg2{grid-template-columns:230px 1fr;gap:1.5rem}
+}
+/* hero links as buttons that match the top bar */
+.hero .acts{gap:.6rem}
+.hero .acts .btn{border:1px solid var(--line);border-radius:99px;padding:.6rem 1.2rem;background:var(--paper);color:var(--ink);font-weight:500}
+.hero .acts .btn-d{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* links land with the heading clear of the top bar */
+#work,#repos,#stack{scroll-margin-top:40px}
+#contact{scroll-margin-top:60px}
+#work,#repos,#stack,#contact,.cta{content-visibility:visible!important}
