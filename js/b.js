@@ -87,4 +87,6 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   var n = 100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
   a.href = 'mailto:enquiry@jetus.org?subject=' + encodeURIComponent('Enquiry #' + n);
+  // Log the press: the number only. A failure never stops the email opening.
+  try { navigator.sendBeacon('https://enquiry-alert.vercel.app/api/press', String(n)); } catch (x) {}
 });
