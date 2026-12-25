@@ -127,3 +127,4 @@
  .cta{grid-template-columns:1fr}.cta .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:1.2rem}
  .ft-b>span{order:5;flex-basis:100%}.legald{order:1}.ft .ft-b .top{order:2}.legald[open]{order:3}
 }
+.ft .legald,.ft .legald summary{border-top:0;border-bottom:0;margin:0;padding:0;font-weight:500;font-size:.85rem;color:var(--mute)}.ft .legald summary{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.ft .legald{width:auto;flex:1}.ft .legald[open]{flex-basis:100%}}
