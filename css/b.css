@@ -67,3 +67,27 @@
 }
 /* phones: bottom sheet for project details (site.css declares this before the base rule, so it never applied) */
 @media(max-width:760px){.drawer{width:100vw;max-height:92vh;top:auto;bottom:0;left:0;height:92vh;transform:translateY(40px);border-radius:24px 24px 0 0}.drawer.on{transform:none}}
+.filters{display:none!important}
+/* responsive fixes: headings use the column, one divider between sections */
+.cta{margin-top:0;padding:3.2rem 0 1rem}
+.cta h2,.cta p{max-width:none}
+.cta h2{font-size:clamp(1.6rem,3.2vw,2rem);line-height:1.2;margin:0 0 .8rem;text-wrap:balance}
+.cta p{max-width:60ch;margin-bottom:1.4rem}
+.sg2:last-child{border-bottom:0}
+.note{margin-bottom:0}
+.sec{padding:3.2rem 0 1.5rem}
+.ft{margin:2rem auto 0;padding:0}
+.legal{column-count:1;margin:0;padding:1.5rem 0 0;border-top:0;font-size:.76rem}
+.ft-b{margin-top:1.5rem}
+.legald summary{display:inline-block;list-style:none;cursor:pointer;margin-top:1.5rem;font-size:.85rem;color:var(--mute);border-bottom:1px solid var(--line)}
+.legald .legal{padding-top:.8rem}
+.ft-b{margin-top:1.2rem}
+/* top links: one quiet pill group that shows where you are */
+.nav nav{gap:.15rem;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.25rem}
+.nav a.lk,.nav a.lk.opt{font-size:.88rem;font-weight:500;color:var(--mute);padding:.3rem .85rem;border-radius:99px;transition:background .25s,color .25s}
+.nav a.lk:after{display:none}
+.nav a.lk:hover{color:var(--ink)}
+.nav a.lk[aria-current]{background:var(--ink);color:var(--bg)}
+.nav .tog{width:30px;height:30px;border:0;background:none;flex:none}
+@media(max-width:760px){.nav nav{gap:0;padding:.2rem}.nav a.lk,.nav a.lk.opt{font-size:.78rem;padding:.28rem .5rem}.nav .tog{width:26px;height:26px}.logo{font-size:1.15rem}.wrap.nav-in{width:calc(100% - 1.4rem)}}
+@media(max-width:360px){.nav a.lk,.nav a.lk.opt{font-size:.72rem;padding:.25rem .34rem}}
